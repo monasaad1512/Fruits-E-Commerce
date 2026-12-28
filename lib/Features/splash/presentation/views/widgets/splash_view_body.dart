@@ -17,13 +17,19 @@ class _SplashViewBodyState extends State<SplashViewBody> {
     super.initState();
   }
 
+  Future<void> navigateToOnBoarding() async {
+    await Future.delayed(const Duration(seconds: 3));
+    if (!mounted) return;
+    Navigator.pushReplacementNamed(context, OnBoardingView.routeName);
+  }
+
   @override
   Widget build(BuildContext context) {
     return Column(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
         Row(
-          mainAxisAlignment: MainAxisAlignment.start,
+          mainAxisAlignment: MainAxisAlignment.end,
           children: [SvgPicture.asset(Assets.assetsImagesPlant)],
         ),
         SvgPicture.asset(Assets.assetsImagesLogo),
@@ -31,11 +37,5 @@ class _SplashViewBodyState extends State<SplashViewBody> {
         SvgPicture.asset(Assets.assetsImagesSplashBottom),
       ],
     );
-  }
-
-  Future<void> navigateToOnBoarding() async {
-    await Future.delayed(const Duration(seconds: 3));
-    if (!mounted) return;
-    Navigator.pushReplacementNamed(context, OnBoardingView.routeName);
   }
 }
