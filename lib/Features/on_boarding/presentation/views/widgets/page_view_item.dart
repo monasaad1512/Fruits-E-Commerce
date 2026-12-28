@@ -1,16 +1,20 @@
 import 'package:flutter/material.dart';
+import 'package:fruits_e_commerce/Features/auth/presentation/views/login_view.dart';
+import 'package:fruits_e_commerce/core/utils/text_styles.dart';
 import 'package:svg_flutter/svg_flutter.dart';
 
 class PageViewItem extends StatelessWidget {
   final String image, backgroundImage;
   final String subtitle;
   final Widget title;
+  final bool isVisible;
   const PageViewItem({
     super.key,
     required this.image,
     required this.backgroundImage,
     required this.subtitle,
     required this.title,
+    required this.isVisible,
   });
 
   @override
@@ -31,9 +35,20 @@ class PageViewItem extends StatelessWidget {
                 right: 0,
                 child: SvgPicture.asset(image, width: 250),
               ),
-              Padding(
-                padding: const EdgeInsets.all(16.0),
-                child: const Text('تخط'),
+              Visibility(
+                visible: isVisible,
+                child: GestureDetector(
+                  onTap: () => Navigator.of(context).pushReplacementNamed(LoginView.routeName),
+                  child: Padding(
+                    padding: const EdgeInsets.all(16.0),
+                    child: Text(
+                      'تخط',
+                      style: TextStyles.regular13.copyWith(
+                        color: Color(0xFF949D9E),
+                      ),
+                    ),
+                  ),
+                ),
               ),
             ],
           ),
@@ -42,8 +57,12 @@ class PageViewItem extends StatelessWidget {
         title,
         const SizedBox(height: 24),
         Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 16.0),
-          child: Text(subtitle, textAlign: TextAlign.center),
+          padding: const EdgeInsets.symmetric(horizontal: 37.0),
+          child: Text(
+            subtitle,
+            textAlign: TextAlign.center,
+            style: TextStyles.semiBold13.copyWith(color: Color(0xFF4E5456)),
+          ),
         ),
       ],
     );
