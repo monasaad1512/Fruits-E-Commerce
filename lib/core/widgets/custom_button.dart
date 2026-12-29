@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:fruits_e_commerce/core/utils/app_colors.dart';
+import 'package:fruits_e_commerce/core/utils/text_styles.dart';
 
 class CustomButton extends StatelessWidget {
   final VoidCallback onPressed;
@@ -19,7 +20,10 @@ class CustomButton extends StatelessWidget {
             RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
           ),
         ),
-        child: Text(text, style: const TextStyle(color: Colors.white)),
+        child: Text(
+          text,
+          style: TextStyles.bold16.copyWith(color: Colors.white),
+        ),
       ),
     );
   }
