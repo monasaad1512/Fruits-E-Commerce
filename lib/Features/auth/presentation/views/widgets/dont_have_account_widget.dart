@@ -1,11 +1,11 @@
+import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
+import 'package:fruits_e_commerce/Features/auth/presentation/views/signup_view.dart';
 import 'package:fruits_e_commerce/core/utils/app_colors.dart';
 import 'package:fruits_e_commerce/core/utils/text_styles.dart';
 
 class DontHaveAnAccountWidget extends StatelessWidget {
-  const DontHaveAnAccountWidget({
-    super.key,
-  });
+  const DontHaveAnAccountWidget({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -25,6 +25,10 @@ class DontHaveAnAccountWidget extends StatelessWidget {
             ),
           ),
           TextSpan(
+            recognizer: TapGestureRecognizer()
+              ..onTap = () {
+                Navigator.pushNamed(context, SignupView.routeName);
+              },
             text: 'قم بإنشاء حساب',
             style: TextStyles.semiBold16.copyWith(
               color: AppColors.primaryColor,
