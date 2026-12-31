@@ -35,7 +35,7 @@ class AuthRepoImpl extends AuthRepo {
     String password,
   ) async {
     try {
-      final user = await firebaseAuthService.signWithEmailAndPassword(
+      var user = await firebaseAuthService.signWithEmailAndPassword(
         email: email,
         password: password,
       );
@@ -50,7 +50,17 @@ class AuthRepoImpl extends AuthRepo {
   @override
   Future<Either<Failure, UserEntity>> signinWithGoogle() async {
     try {
-      final user = await firebaseAuthService.signInWithGoogle();
+      var user = await firebaseAuthService.signInWithGoogle();
+      return right(UserModel.fromFirebaseUser(user));
+    } catch (e) {
+      return left(ServerFailure('لقد حدث خطأ ما. الرجاء المحاولة مرة أخرى.'));
+    }
+  }
+
+  @override
+  Future<Either<Failure, UserEntity>> signinWithFacebook() async {
+    try {
+      var user = await firebaseAuthService.signInWithFacebook();
       return right(UserModel.fromFirebaseUser(user));
     } catch (e) {
       return left(ServerFailure('لقد حدث خطأ ما. الرجاء المحاولة مرة أخرى.'));

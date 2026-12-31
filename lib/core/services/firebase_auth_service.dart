@@ -1,4 +1,5 @@
 import 'package:firebase_auth/firebase_auth.dart';
+import 'package:flutter_facebook_auth/flutter_facebook_auth.dart';
 import 'package:fruits_e_commerce/core/errors/exceptions.dart';
 import 'package:google_sign_in/google_sign_in.dart';
 
@@ -43,42 +44,57 @@ class FirebaseAuthService {
       );
       return credential.user!;
     } on FirebaseAuthException catch (e) {
-            if (e.code == 'user-not-found') {
+      if (e.code == 'user-not-found') {
         throw CustomeException(
-            message: 'الرقم السري او البريد الالكتروني غير صحيح.');
+          message: 'الرقم السري او البريد الالكتروني غير صحيح.',
+        );
       } else if (e.code == 'wrong-password') {
         throw CustomeException(
-            message: 'الرقم السري او البريد الالكتروني غير صحيح.');
+          message: 'الرقم السري او البريد الالكتروني غير صحيح.',
+        );
       } else if (e.code == 'invalid-credential') {
         throw CustomeException(
-            message: 'الرقم السري او البريد الالكتروني غير صحيح.');
+          message: 'الرقم السري او البريد الالكتروني غير صحيح.',
+        );
       } else if (e.code == 'network-request-failed') {
         throw CustomeException(message: 'تاكد من اتصالك بالانترنت.');
       } else {
         throw CustomeException(
-            message: 'لقد حدث خطأ ما. الرجاء المحاولة مرة اخرى.');
+          message: 'لقد حدث خطأ ما. الرجاء المحاولة مرة اخرى.',
+        );
       }
     } catch (e) {
       throw CustomeException(
-          message: 'لقد حدث خطأ ما. الرجاء المحاولة مرة اخرى.');
-
+        message: 'لقد حدث خطأ ما. الرجاء المحاولة مرة اخرى.',
+      );
     }
   }
 
- Future<User> signInWithGoogle() async {
-  final GoogleSignInAccount googleUser =
-      await GoogleSignIn.instance.authenticate();
+  Future<User> signInWithGoogle() async {
+    final GoogleSignInAccount googleUser = await GoogleSignIn.instance
+        .authenticate();
 
-  final GoogleSignInAuthentication googleAuth =
-      googleUser.authentication;
+    final GoogleSignInAuthentication googleAuth = googleUser.authentication;
 
-  final credential = GoogleAuthProvider.credential(
-    idToken: googleAuth.idToken,
-  );
+    final credential = GoogleAuthProvider.credential(
+      idToken: googleAuth.idToken,
+    );
 
-  final userCredential =
-      await FirebaseAuth.instance.signInWithCredential(credential);
+    final userCredential = await FirebaseAuth.instance.signInWithCredential(
+      credential,
+    );
 
-  return userCredential.user!;
-}
+    return userCredential.user!;
+  }
+
+  Future<User> signInWithFacebook() async {
+    final LoginResult loginResult = await FacebookAuth.instance.login();
+
+    final OAuthCredential facebookAuthCredential =
+        FacebookAuthProvider.credential(loginResult.accessToken!.tokenString);
+
+    return (await FirebaseAuth.instance.signInWithCredential(
+      facebookAuthCredential,
+    )).user!;
+  }
 }
