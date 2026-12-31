@@ -1,4 +1,3 @@
-import 'package:bloc/bloc.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
@@ -9,9 +8,13 @@ import 'package:fruits_e_commerce/core/services/shared_preferences_singleton.dar
 import 'package:fruits_e_commerce/core/utils/app_colors.dart';
 import 'package:fruits_e_commerce/firebase_options.dart';
 import 'package:fruits_e_commerce/generated/l10n.dart';
+import 'package:google_sign_in/google_sign_in.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
+ await GoogleSignIn.instance.initialize(
+    serverClientId: '259063379340-5ceibn7n5pgcn60c2i0hc4u7oajoctot.apps.googleusercontent.com',
+  );
   await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
   await SharedPreferencesSingleton.init();
   setupGetit();

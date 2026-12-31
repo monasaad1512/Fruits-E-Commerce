@@ -46,4 +46,14 @@ class AuthRepoImpl extends AuthRepo {
       throw left(ServerFailure('لقد حدث خطأ ما. الرجاء المحاولة مرة اخرى.'));
     }
   }
+
+  @override
+  Future<Either<Failure, UserEntity>> signinWithGoogle() async {
+    try {
+      final user = await firebaseAuthService.signInWithGoogle();
+      return right(UserModel.fromFirebaseUser(user));
+    } catch (e) {
+      return left(ServerFailure('لقد حدث خطأ ما. الرجاء المحاولة مرة أخرى.'));
+    }
+  }
 }
