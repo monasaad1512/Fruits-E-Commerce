@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:fruits_e_commerce/Features/auth/presentation/cubits/cubit/signup_cubit.dart';
+import 'package:fruits_e_commerce/Features/auth/presentation/cubits/signup_cubit/signup_cubit.dart';
 import 'package:fruits_e_commerce/Features/auth/presentation/views/widgets/have_an_account.dart';
 import 'package:fruits_e_commerce/Features/auth/presentation/views/widgets/terms_and_conditions.dart';
 import 'package:fruits_e_commerce/constants.dart';

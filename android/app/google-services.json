@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "259063379340",
+    "project_id": "fruit-hub-e026a",
+    "storage_bucket": "fruit-hub-e026a.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:259063379340:android:4657fb091839588de912a9",
+        "android_client_info": {
+          "package_name": "com.example.fruits_e_commerce"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDxyWHvHJ1f6foK009mIyYGl0jmgc2PyyE"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

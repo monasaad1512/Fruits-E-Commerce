@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:fruits_e_commerce/Features/auth/domain/repos/auth_repo.dart';
-import 'package:fruits_e_commerce/Features/auth/presentation/cubits/cubit/signup_cubit.dart';
+import 'package:fruits_e_commerce/Features/auth/presentation/cubits/signup_cubit/signup_cubit.dart';
 import 'package:fruits_e_commerce/Features/auth/presentation/views/widgets/signup_view_body.dart';
 import 'package:fruits_e_commerce/core/helper_functions/build_error_bar.dart';
 import 'package:fruits_e_commerce/core/services/get_it_service.dart';
@@ -15,7 +15,7 @@ class SignupView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return BlocProvider(
-      create: (context) => SignupCubit(getIt<AuthRepo>()),
+      create: (context) => SignupCubit(getIt.get<AuthRepo>()),
       child: Scaffold(
         appBar: buildAppBar(context, title: 'حساب جديد'),
         body: Builder(

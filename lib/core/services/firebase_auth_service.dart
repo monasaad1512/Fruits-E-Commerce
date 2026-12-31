@@ -17,15 +17,50 @@ class FirebaseAuthService {
         throw CustomeException(
           message: 'لقد قمت بالتسجيل مسبقاً. الرجاء تسجيل الدخول.',
         );
-      }else{
+      } else if (e.code == 'network-request-failed') {
+        throw CustomeException(message: 'تاكد من اتصالك بالانترنت.');
+      } else {
         throw CustomeException(
-        message: 'لقد حدث خطأ ما. الرجاء المحاولة مرة اخرى.',
-      );
+          message: 'لقد حدث خطأ ما. الرجاء المحاولة مرة اخرى.',
+        );
       }
     } catch (e) {
       throw CustomeException(
         message: 'لقد حدث خطأ ما. الرجاء المحاولة مرة اخرى.',
       );
+    }
+  }
+
+  Future<User> signWithEmailAndPassword({
+    required String email,
+    required String password,
+  }) async {
+    try {
+      final credential = await FirebaseAuth.instance.signInWithEmailAndPassword(
+        email: email,
+        password: password,
+      );
+      return credential.user!;
+    } on FirebaseAuthException catch (e) {
+            if (e.code == 'user-not-found') {
+        throw CustomeException(
+            message: 'الرقم السري او البريد الالكتروني غير صحيح.');
+      } else if (e.code == 'wrong-password') {
+        throw CustomeException(
+            message: 'الرقم السري او البريد الالكتروني غير صحيح.');
+      } else if (e.code == 'invalid-credential') {
+        throw CustomeException(
+            message: 'الرقم السري او البريد الالكتروني غير صحيح.');
+      } else if (e.code == 'network-request-failed') {
+        throw CustomeException(message: 'تاكد من اتصالك بالانترنت.');
+      } else {
+        throw CustomeException(
+            message: 'لقد حدث خطأ ما. الرجاء المحاولة مرة اخرى.');
+      }
+    } catch (e) {
+      throw CustomeException(
+          message: 'لقد حدث خطأ ما. الرجاء المحاولة مرة اخرى.');
+
     }
   }
 }

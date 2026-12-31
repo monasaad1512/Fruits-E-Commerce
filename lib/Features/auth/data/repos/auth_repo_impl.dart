@@ -28,4 +28,22 @@ class AuthRepoImpl extends AuthRepo {
       throw left(ServerFailure('لقد حدث خطأ ما. الرجاء المحاولة مرة اخرى.'));
     }
   }
+
+  @override
+  Future<Either<Failure, UserEntity>> signinUserWithEmailAndPassword(
+    String email,
+    String password,
+  ) async {
+    try {
+      final user = await firebaseAuthService.signWithEmailAndPassword(
+        email: email,
+        password: password,
+      );
+      return right(UserModel.fromFirebaseUser(user));
+    } on CustomeException catch (e) {
+      throw left(ServerFailure(e.message));
+    } catch (e) {
+      throw left(ServerFailure('لقد حدث خطأ ما. الرجاء المحاولة مرة اخرى.'));
+    }
+  }
 }
