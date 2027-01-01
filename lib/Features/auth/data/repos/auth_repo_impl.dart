@@ -1,31 +1,49 @@
 import 'package:dartz/dartz.dart';
+import 'package:firebase_auth/firebase_auth.dart';
 import 'package:fruits_e_commerce/Features/auth/data/models/user_model.dart';
 import 'package:fruits_e_commerce/Features/auth/domain/entites/user_entity.dart';
 import 'package:fruits_e_commerce/Features/auth/domain/repos/auth_repo.dart';
 import 'package:fruits_e_commerce/core/errors/exceptions.dart';
 import 'package:fruits_e_commerce/core/errors/failures.dart';
+import 'package:fruits_e_commerce/core/services/database_service.dart';
 import 'package:fruits_e_commerce/core/services/firebase_auth_service.dart';
+import 'package:fruits_e_commerce/core/utils/backend_endpoints.dart';
 
 class AuthRepoImpl extends AuthRepo {
   final FirebaseAuthService firebaseAuthService;
+  final DatabaseService databaseService;
 
-  AuthRepoImpl({required this.firebaseAuthService});
+  AuthRepoImpl({
+    required this.firebaseAuthService,
+    required this.databaseService,
+  });
   @override
   Future<Either<Failure, UserEntity>> createUserWithEmailAndPassword(
     String email,
     String password,
     String name,
   ) async {
+    User? user;
     try {
-      var user = await firebaseAuthService.createUserWithEmailAndPassword(
+      user = await firebaseAuthService.createUserWithEmailAndPassword(
         email: email,
         password: password,
       );
-      return right(UserModel.fromFirebaseUser(user));
+      var userEntity = UserEntity(name: name, email: email, uId: user.uid);
+      await addUserData(user: userEntity);
+      return right(userEntity);
     } on CustomeException catch (e) {
-      throw left(ServerFailure(e.message));
+      await deleteUser(user);
+      return left(ServerFailure(e.message));
     } catch (e) {
-      throw left(ServerFailure('لقد حدث خطأ ما. الرجاء المحاولة مرة اخرى.'));
+      await deleteUser(user);
+      return left(ServerFailure('لقد حدث خطأ ما. الرجاء المحاولة مرة أخرى.'));
+    }
+  }
+
+  Future<void> deleteUser(User? user) async {
+    if (user != null) {
+      await firebaseAuthService.deleteUser();
     }
   }
 
@@ -41,29 +59,46 @@ class AuthRepoImpl extends AuthRepo {
       );
       return right(UserModel.fromFirebaseUser(user));
     } on CustomeException catch (e) {
-      throw left(ServerFailure(e.message));
+      return left(ServerFailure(e.message));
     } catch (e) {
-      throw left(ServerFailure('لقد حدث خطأ ما. الرجاء المحاولة مرة اخرى.'));
+      return left(ServerFailure('لقد حدث خطأ ما. الرجاء المحاولة مرة اخرى.'));
     }
   }
 
   @override
   Future<Either<Failure, UserEntity>> signinWithGoogle() async {
+    User? user;
     try {
-      var user = await firebaseAuthService.signInWithGoogle();
-      return right(UserModel.fromFirebaseUser(user));
+      user = await firebaseAuthService.signInWithGoogle();
+      var userEntity = UserModel.fromFirebaseUser(user);
+      await addUserData(user: userEntity);
+
+      return right(userEntity);
     } catch (e) {
+      await deleteUser(user);
       return left(ServerFailure('لقد حدث خطأ ما. الرجاء المحاولة مرة أخرى.'));
     }
   }
 
   @override
   Future<Either<Failure, UserEntity>> signinWithFacebook() async {
+    User? user;
     try {
-      var user = await firebaseAuthService.signInWithFacebook();
-      return right(UserModel.fromFirebaseUser(user));
+      user = await firebaseAuthService.signInWithFacebook();
+      var userEntity = UserModel.fromFirebaseUser(user);
+      await addUserData(user: userEntity);
+      return right(userEntity);
     } catch (e) {
+      await deleteUser(user);
       return left(ServerFailure('لقد حدث خطأ ما. الرجاء المحاولة مرة أخرى.'));
     }
+  }
+
+  @override
+  Future addUserData({required UserEntity user}) async {
+    await databaseService.addData(
+      path: BackendEndpoints.addUserData,
+      data: user.toMap(),
+    );
   }
 }

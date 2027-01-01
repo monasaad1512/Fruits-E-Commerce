@@ -90,13 +90,6 @@ class _SigninViewBodyState extends State<SigninViewBody> {
               const SizedBox(height: 16),
 
               SocialLoginButton(
-                image: Assets.assetsImagesApplIcon,
-                title: 'تسجيل بواسطةأبل',
-                onPressed: () {},
-              ),
-              const SizedBox(height: 16),
-
-              SocialLoginButton(
                 image: Assets.assetsImagesFacebookIcon,
                 title: 'تسجيل بواسطة فيسبوك',
                 onPressed: () {

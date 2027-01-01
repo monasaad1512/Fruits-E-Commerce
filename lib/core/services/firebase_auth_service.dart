@@ -4,6 +4,11 @@ import 'package:fruits_e_commerce/core/errors/exceptions.dart';
 import 'package:google_sign_in/google_sign_in.dart';
 
 class FirebaseAuthService {
+
+  Future deleteUser() async {
+    final user = FirebaseAuth.instance.currentUser;
+    await user?.delete();
+  }
   Future<User> createUserWithEmailAndPassword({
     required String email,
     required String password,
