@@ -57,7 +57,8 @@ class AuthRepoImpl extends AuthRepo {
         email: email,
         password: password,
       );
-      return right(UserModel.fromFirebaseUser(user));
+      var userEntity = await getUserData(uid: user.uid);
+      return right(userEntity);
     } on CustomeException catch (e) {
       return left(ServerFailure(e.message));
     } catch (e) {
@@ -71,7 +72,15 @@ class AuthRepoImpl extends AuthRepo {
     try {
       user = await firebaseAuthService.signInWithGoogle();
       var userEntity = UserModel.fromFirebaseUser(user);
-      await addUserData(user: userEntity);
+      var userExists = await databaseService.checkIfDataExists(
+        path: BackendEndpoints.isUserExists,
+        documentId: user.uid,
+      );
+      if (userExists) {
+        await getUserData(uid: user.uid);
+      } else {
+        await addUserData(user: userEntity);
+      }
 
       return right(userEntity);
     } catch (e) {
@@ -86,7 +95,15 @@ class AuthRepoImpl extends AuthRepo {
     try {
       user = await firebaseAuthService.signInWithFacebook();
       var userEntity = UserModel.fromFirebaseUser(user);
-      await addUserData(user: userEntity);
+      var userExists = await databaseService.checkIfDataExists(
+        path: BackendEndpoints.isUserExists,
+        documentId: user.uid,
+      );
+      if (userExists) {
+        await getUserData(uid: user.uid);
+      }else {
+        await addUserData(user: userEntity);
+      }
       return right(userEntity);
     } catch (e) {
       await deleteUser(user);
@@ -99,6 +116,16 @@ class AuthRepoImpl extends AuthRepo {
     await databaseService.addData(
       path: BackendEndpoints.addUserData,
       data: user.toMap(),
+      documentId: user.uId,
     );
+  }
+
+  @override
+  Future<UserEntity> getUserData({required String uid}) async {
+    var userData = await databaseService.getData(
+      path: BackendEndpoints.getUserData,
+      documentId: uid,
+    );
+    return UserModel.fromJson(userData);
   }
 }
