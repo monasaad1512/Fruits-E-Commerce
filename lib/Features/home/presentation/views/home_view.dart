@@ -7,7 +7,7 @@ static const routeName = 'home';
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      body: const HomeViewBody(),
+      body: SafeArea(child: const HomeViewBody()),
     );
   }
 }
